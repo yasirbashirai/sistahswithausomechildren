@@ -1,6 +1,6 @@
 import Link from "next/link";
 import MembershipPlans from "@components/membership-plans";
-import ArtFrame from "@components/art";
+import { Photo } from "@components/photo";
 import { Label, PageHero, Section } from "@components/ui";
 import { memberBenefits } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -27,7 +27,7 @@ export default function SocialClub() {
 
       <Section className="py-16 sm:py-24">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <ArtFrame variant="petal" tone="blush" className="arch aspect-[4/5]" caption="Members-only events & activities" />
+          <Photo name="members-duo-blush" ratio="portrait" shape="arch" sizes="(min-width:1024px) 40vw, 92vw" caption="Members-only events & activities" />
           <div>
             <Label className="text-rose-deep">Membership benefits</Label>
             <h2 className="mt-5 font-display text-[clamp(2.4rem,4.6vw,4.2rem)] leading-[0.96] text-maroon">

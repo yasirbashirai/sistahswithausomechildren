@@ -6,7 +6,7 @@ import { posts } from "@/lib/site";
 import { Counter, Marquee } from "@components/motion";
 import { Btn, Label, TextLink } from "@components/ui";
 import { HeartMark } from "@components/logo";
-import ArtFrame from "@components/art";
+import { Photo, type PhotoName } from "@components/photo";
 
 /* ---------------------------------------------------------------- */
 /* Voices: real quotes from Simone's published interview             */
@@ -144,7 +144,7 @@ export function Journal() {
           {posts.map((p, i) => (
             <a key={p.slug} href={`/blog/${p.slug}`} className="group block">
               <div className="overflow-hidden rounded-[1.5rem]">
-                <ArtFrame variant={(["bloom", "community", "weave"] as const)[i % 3]} tone={(["night", "blush", "rose"] as const)[i % 3]} framed={false} className="aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-105" />
+                <Photo name={(["community-hug-night", "kids-park", "booth-2"] as PhotoName[])[i % 3]} ratio="landscape" shape="none" className="w-full" sizes="(min-width:1024px) 30vw, 92vw" />
               </div>
               <p className="label mt-5 text-rose-deep">{p.category}</p>
               <h3 className="mt-2 font-display text-2xl leading-tight text-maroon group-hover:underline">{p.title}</h3>
@@ -179,7 +179,7 @@ export function DonateStrip() {
           </div>
         </div>
         <div className="relative">
-          <ArtFrame variant="ripple" tone="blush" className="aspect-[4/3] w-full" caption="$100 funds a full Resource Backpack" />
+          <Photo name="award-nominee-blush" ratio="landscape" shape="soft" sizes="(min-width:1024px) 40vw, 92vw" caption="Being the Change Awards nominee" />
         </div>
       </div>
     </section>

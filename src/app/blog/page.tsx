@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ArtFrame, { type ArtTone, type ArtVariant } from "@components/art";
+import { Photo, type PhotoName } from "@components/photo";
 import { Label, PageHero, Section } from "@components/ui";
 import { posts } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -21,7 +21,7 @@ export default function Blog() {
           {posts.map((p, i) => (
             <Link key={p.slug} href={`/blog/${p.slug}`} className="group block">
               <div className="overflow-hidden rounded-[1.5rem]">
-                <ArtFrame variant={(["bloom", "community", "weave"] as ArtVariant[])[i % 3]} tone={(["night", "blush", "rose"] as ArtTone[])[i % 3]} framed={false} className="aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-105" />
+                <Photo name={(["community-hug-night", "kids-park", "booth-2"] as PhotoName[])[i % 3]} ratio="landscape" shape="none" className="w-full" sizes="(min-width:1024px) 30vw, 92vw" />
               </div>
               <Label className="mt-5 text-rose-deep">{p.category}</Label>
               <h2 className="mt-2 font-display text-3xl leading-tight text-maroon group-hover:underline">{p.title}</h2>

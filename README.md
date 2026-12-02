@@ -31,6 +31,23 @@ Stack: **Next.js 16 (App Router) · Tailwind CSS v4 · Motion · Lenis · TypeSc
 | `/members`, `/members/login` | Members-only area (signed cookie session) |
 | `/contact` | Contact form, details, 988 crisis note |
 
+## Images
+All photography and the logo come from the client's previous website
+(`sistahswithausomechildren.org`), recovered from its GoDaddy asset bundle and
+optimised here:
+
+- `public/images/*.webp` - optimised images used by the site
+- `public/images/originals/` - reserved for untouched originals
+- `content-source/` - the 16 source files actually used (not deployed)
+
+Two derived assets matter:
+- `logo-mark.webp` / `logo-mark-light.webp` - the real SWAC wordmark with the white
+  background removed, for light and dark surfaces.
+- Photos ending in `-night`, `-maroon`, `-blush` or `-cream` are transparent
+  cutouts composited onto the brand colour behind them, so they blend seamlessly.
+
+Swap any image by dropping a same-named WebP into `public/images`.
+
 ## Content
 Everything lives in **`src/lib/site.ts`** (events, board, resources, products, posts, membership, programs).
 No component edits needed to change copy.

@@ -1,4 +1,4 @@
-import ArtFrame, { type ArtTone, type ArtVariant } from "@components/art";
+import { Photo } from "@components/photo";
 import { Btn, Label, Section, TextLink } from "@components/ui";
 import { PageHero, CtaBand } from "@components/ui";
 import { Marquee, Parallax, SplitReveal } from "@components/motion";
@@ -33,7 +33,7 @@ export default function About() {
       <Section className="py-20 sm:py-28">
         <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <Parallax distance={40}>
-            <ArtFrame variant="nest" tone="rose" className="arch aspect-[4/5]" caption="Simone Smith-Gillette · Co-Founder & CEO" />
+            <Photo name="simone-portrait" ratio="portrait" shape="arch" sizes="(min-width:1024px) 38vw, 92vw" caption="Simone Smith-Gillette · Co-Founder & CEO" />
           </Parallax>
           <div>
             <Label className="text-rose-deep">Our story</Label>

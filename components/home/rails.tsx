@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { events, membershipTiers, money, products } from "@/lib/site";
-import ArtFrame, { type ArtTone, type ArtVariant } from "@components/art";
+import { Photo, type PhotoName } from "@components/photo";
 import { Btn, Label, TextLink } from "@components/ui";
 import { HeartMark } from "@components/logo";
 
@@ -149,7 +149,7 @@ export function EventsRail() {
           const d = fmt(e.date);
           return (
             <Link key={e.id} href={`/events#${e.id}`} className="group relative w-[19rem] shrink-0 snap-start overflow-hidden rounded-[2rem] border border-line bg-cream sm:w-[23rem]">
-              <ArtFrame variant={(["community", "bloom", "petal"] as ArtVariant[])[i % 3]} tone={(["night", "blush", "rose"] as ArtTone[])[i % 3]} framed={false} className="aspect-[4/3] w-full" />
+              <Photo name={(["community-hug-2-blush", "kids-park", "family-sky"] as PhotoName[])[i % 3]} ratio="landscape" shape="none" className="w-full" sizes="(min-width:640px) 23rem, 19rem" />
               <div className="p-6">
                 <div className="flex items-center gap-3">
                   <span className="flex flex-col items-center rounded-xl bg-maroon px-3 py-1.5 text-ivory">
@@ -203,7 +203,7 @@ export function ShopRail() {
         {products.slice(0, 4).map((p, i) => (
           <Link key={p.id} href="/shop" className="group w-[16rem] shrink-0 sm:w-[19rem]">
             <div className="overflow-hidden rounded-[1.75rem]">
-              <ArtFrame variant={(["petal", "weave", "bloom", "nest"] as ArtVariant[])[i]} tone={(["blush", "night", "cream", "rose"] as ArtTone[])[i]} framed={false} className="aspect-square w-full transition-transform duration-700 group-hover:scale-105" />
+              <Photo name={(["members-duo-blush", "kids-group-blush", "family-cream", "community-hug-night"] as PhotoName[])[i]} ratio="square" shape="none" className="w-full" sizes="19rem" />
             </div>
             <div className="mt-4 flex items-start justify-between gap-3">
               <div>

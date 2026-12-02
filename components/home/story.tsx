@@ -2,45 +2,45 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import ArtFrame, { type ArtShape, type ArtTone, type ArtVariant } from "@components/art";
+import { Photo, type PhotoName } from "@components/photo";
 import { Btn, Label } from "@components/ui";
 
-const chapters: { n: string; year: string; title: string; text: string; variant: ArtVariant; tone: ArtTone; shape: ArtShape }[] = [
+const chapters: { n: string; year: string; title: string; text: string; photo: PhotoName; shape: "arch" | "leaf" | "petal" | "soft"; caption: string }[] = [
   {
     n: "01",
     year: "Late 2020",
     title: "A diagnosis, and a hundred questions",
     text: "Simone's daughter Jewel was diagnosed with autism. Like so many mothers, she began searching for resources, understanding and a safe place to land.",
-    variant: "bloom",
-    tone: "blush",
+    photo: "family-sky",
     shape: "arch",
+    caption: "A mother and her children",
   },
   {
     n: "02",
     year: "2022",
     title: "The village is born",
     text: "With co-founder Jess Gardner, Simone built what she could not find: a community where Black and Brown mothers feel seen, heard and supported.",
-    variant: "community",
-    tone: "cream",
+    photo: "community-hug-2",
     shape: "leaf",
+    caption: "The sistahood, together",
   },
   {
     n: "03",
     year: "The work",
     title: "Support, resources, advocacy, joy",
     text: "Support groups, Resource Backpacks, educational opportunities, self-care experiences and social events. Because mothers deserve more than survival.",
-    variant: "weave",
-    tone: "rose",
+    photo: "booth",
     shape: "petal",
+    caption: "Out in the community",
   },
   {
     n: "04",
     year: "Today",
     title: "A movement, not just a nonprofit",
     text: "SWAC is a community of families and a growing village of partners, donors and allies who believe mothers should never navigate this alone.",
-    variant: "ripple",
-    tone: "night",
+    photo: "members-duo",
     shape: "arch",
+    caption: "SWAC members",
   },
 ];
 
@@ -97,7 +97,7 @@ function Chapter({ c, i }: { c: (typeof chapters)[number]; i: number }) {
     >
       <div className={`relative ${flip ? "lg:order-2" : ""}`}>
         <motion.div style={{ y }}>
-          <ArtFrame variant={c.variant} tone={c.tone} shape={c.shape} className="aspect-[4/3] w-full" />
+          <Photo name={c.photo} ratio="landscape" shape={c.shape} sizes="(min-width:1024px) 45vw, 92vw" caption={c.caption} captionOutside />
         </motion.div>
         <span
           aria-hidden="true"

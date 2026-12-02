@@ -1,6 +1,6 @@
 import Link from "next/link";
 import DonateWidget from "@components/donate-widget";
-import ArtFrame from "@components/art";
+import { Photo, type PhotoName } from "@components/photo";
 import { Label, PageHero, Section } from "@components/ui";
 import { programs } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -33,7 +33,7 @@ export default function Donate() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {programs.slice(0, 3).map((p, i) => (
             <div key={p.id} className="overflow-hidden rounded-[2rem] border border-line bg-cream">
-              <ArtFrame variant={(["ripple", "community", "petal"] as const)[i]} tone={(["blush", "night", "rose"] as const)[i]} framed={false} className="aspect-[4/3] w-full" />
+              <Photo name={(["kids-group-blush", "community-hug-night", "family-sky"] as PhotoName[])[i]} ratio="landscape" shape="none" className="w-full" sizes="(min-width:768px) 30vw, 92vw" />
               <div className="p-7">
                 <h3 className="font-display text-2xl text-maroon">{p.title}</h3>
                 <p className="mt-2 text-sm text-brown">{p.text}</p>

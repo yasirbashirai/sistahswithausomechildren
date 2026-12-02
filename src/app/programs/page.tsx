@@ -1,4 +1,4 @@
-import ArtFrame, { type ArtTone, type ArtVariant } from "@components/art";
+import { Photo, type PhotoName } from "@components/photo";
 import { Btn, CtaBand, Label, PageHero, Section } from "@components/ui";
 import { programs } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -9,13 +9,13 @@ export const metadata = pageMetadata({
   description: "SWAC programs for mothers raising children with autism: the Resource Backpack Initiative, support groups, community events, self-care retreats, advocacy education and partnerships.",
 });
 
-const art: Record<string, { variant: ArtVariant; tone: ArtTone }> = {
-  backpack: { variant: "ripple", tone: "blush" },
-  support: { variant: "community", tone: "night" },
-  events: { variant: "petal", tone: "rose" },
-  selfcare: { variant: "bloom", tone: "cream" },
-  advocacy: { variant: "weave", tone: "blush" },
-  partners: { variant: "nest", tone: "rose" },
+const art: Record<string, { photo: PhotoName; caption: string }> = {
+  backpack: { photo: "kids-group-blush", caption: "Resource Backpacks for new families" },
+  support: { photo: "community-hug-night", caption: "Support circles" },
+  events: { photo: "kids-park", caption: "Community events" },
+  selfcare: { photo: "family-sky", caption: "Rest and self-care" },
+  advocacy: { photo: "booth-2", caption: "Education and advocacy" },
+  partners: { photo: "community-hug-maroon", caption: "Partners in the village" },
 };
 
 export default function Programs() {
@@ -31,7 +31,7 @@ export default function Programs() {
             return (
               <article key={p.id} id={p.id} className="grid scroll-mt-28 items-center gap-10 lg:grid-cols-2 lg:gap-16">
                 <div className={flip ? "lg:order-2" : ""}>
-                  <ArtFrame variant={a.variant} tone={a.tone} className={`aspect-[5/4] w-full ${flip ? "rounded-[2rem_2rem_2rem_999px]" : "rounded-[2rem_2rem_999px_2rem]"}`} />
+                  <Photo name={a.photo} ratio="landscape" shape={flip ? "leaf" : "petal"} sizes="(min-width:1024px) 46vw, 92vw" caption={a.caption} captionOutside />
                 </div>
                 <div className={flip ? "lg:order-1" : ""}>
                   <div className="flex items-baseline gap-4">

@@ -1,4 +1,4 @@
-import ArtFrame, { type ArtTone, type ArtVariant } from "@components/art";
+import { Photo, type PhotoName } from "@components/photo";
 import { CtaBand, Label, PageHero, Section } from "@components/ui";
 import { board } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -9,13 +9,7 @@ export const metadata = pageMetadata({
   description: "Meet the women-led board and leadership team of Sistahs With Ausome Children, committed to supporting mothers raising children with autism.",
 });
 
-const art: { variant: ArtVariant; tone: ArtTone }[] = [
-  { variant: "nest", tone: "rose" },
-  { variant: "petal", tone: "blush" },
-  { variant: "bloom", tone: "cream" },
-  { variant: "weave", tone: "night" },
-  { variant: "community", tone: "blush" },
-];
+const art: (PhotoName | null)[] = ["simone-portrait", "members-duo-alt-cream", null, null, null];
 
 export default function Board() {
   return (
@@ -26,7 +20,14 @@ export default function Board() {
         <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {board.map((m, i) => (
             <article key={m.name + i} className="group">
-              <ArtFrame variant={art[i % art.length].variant} tone={art[i % art.length].tone} src={m.photo} alt={m.name} className="arch aspect-[4/5] w-full" />
+              {art[i] ? (
+                <Photo name={art[i]!} ratio="portrait" shape="arch" sizes="(min-width:1024px) 30vw, 45vw" />
+              ) : (
+                <div className="arch flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-blush to-blush-2 text-maroon/50">
+                  <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="12" cy="9" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>
+                  <span className="label">Photo coming</span>
+                </div>
+              )}
               <div className="mt-6">
                 <Label className="text-rose-deep">{m.role}</Label>
                 <h2 className="mt-2 font-display text-3xl text-maroon">{m.name}</h2>

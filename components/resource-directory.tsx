@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { resourceCategories, resources } from "@/lib/site";
 import { inputCls } from "@components/ui";
-import ArtFrame from "@components/art";
+import { Photo } from "@components/photo";
 import { HeartMark } from "@components/logo";
 
 export default function ResourceDirectory({ initialCategory = "All" }: { initialCategory?: string }) {
@@ -106,7 +106,7 @@ export default function ResourceDirectory({ initialCategory = "All" }: { initial
                 Ask SWAC
               </Link>
             </div>
-            <ArtFrame variant="ripple" tone="rose" className="aspect-square w-full" />
+            <Photo name="family-blush" ratio="square" shape="soft" sizes="20vw" />
           </div>
         </div>
       )}

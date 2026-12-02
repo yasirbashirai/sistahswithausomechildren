@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import ArtFrame from "@components/art";
+import { Cutout, Photo } from "@components/photo";
 import { Btn, Label } from "@components/ui";
 import { Marquee, SplitReveal } from "@components/motion";
 import { HeartMark } from "@components/logo";
@@ -95,14 +95,16 @@ export default function Hero() {
         {/* Art stack */}
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <motion.div style={{ y: yArt }} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.95, duration: 1.2, ease: [0.2, 0.8, 0.2, 1] }}>
-            <ArtFrame variant="nest" tone="rose" framed={false} className="arch aspect-[4/5.2] w-full shadow-[0_60px_120px_-40px_rgba(0,0,0,0.8)]" />
+            <div className="arch relative h-[30rem] w-full overflow-hidden bg-gradient-to-b from-rose/70 to-maroon-deep shadow-[0_60px_120px_-40px_rgba(0,0,0,0.85)] sm:h-[34rem] lg:h-[38rem]"><Photo name="community-hug-night" ratio="auto" shape="none" priority sizes="(min-width:1024px) 40vw, 90vw" className="absolute inset-0 h-full" /></div>
           </motion.div>
 
-          <motion.div style={{ y: yArt2 }} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.3, duration: 1 }} className="absolute -bottom-10 -left-6 w-[46%] sm:-left-12">
-            <ArtFrame variant="petal" tone="blush" framed className="aspect-square w-full border border-ivory/20 shadow-2xl" />
+          <motion.div style={{ y: yArt2 }} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.3, duration: 1 }} className="absolute -bottom-12 -left-4 w-[38%] sm:-left-10">
+            <div className="aspect-square w-full overflow-hidden rounded-full border border-ivory/25 bg-blush shadow-2xl">
+              <Photo name="family-blush" ratio="auto" shape="none" sizes="20vw" className="h-full" />
+            </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.5, duration: 0.9 }} className="absolute -right-3 top-8 hidden rounded-2xl bg-ivory px-5 py-4 text-maroon shadow-xl sm:block lg:-right-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.5, duration: 0.9 }} className="absolute -right-2 top-6 hidden rounded-2xl bg-ivory px-5 py-4 text-maroon shadow-xl sm:block lg:-right-6">
             <p className="label text-rose-deep">Our promise</p>
             <p className="mt-1 max-w-[9rem] font-display text-xl leading-tight">Seen. Supported. Never alone.</p>
           </motion.div>

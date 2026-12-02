@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { products, site } from "@/lib/site";
-import ArtFrame, { type ArtTone, type ArtVariant } from "@components/art";
+import { Photo, type PhotoName } from "@components/photo";
 
 export default function ShopGrid() {
   const [busy, setBusy] = useState<string | null>(null);
@@ -36,11 +36,12 @@ export default function ShopGrid() {
         {products.map((p, i) => (
           <article key={p.id} className="group">
             <div className="relative overflow-hidden rounded-[1.75rem]">
-              <ArtFrame
-                variant={(["petal", "weave", "bloom", "nest", "ripple", "community"] as ArtVariant[])[i % 6]}
-                tone={(["blush", "night", "cream", "rose", "blush", "cream"] as ArtTone[])[i % 6]}
-                framed={false}
-                className="aspect-square w-full transition-transform duration-700 group-hover:scale-[1.04]"
+              <Photo
+                name={(["members-duo-blush", "swac-banner", "kids-group-blush", "family-cream", "community-hug-night", "members-duo-alt-cream"] as PhotoName[])[i % 6]}
+                ratio="square"
+                shape="none"
+                className="w-full"
+                sizes="(min-width:1024px) 30vw, 92vw"
               />
               {p.tag && <span className="absolute left-4 top-4 rounded-full bg-ivory/90 px-4 py-1.5 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-maroon backdrop-blur-sm">{p.tag}</span>}
               {p.soon && <span className="absolute left-4 top-4 rounded-full bg-night/85 px-4 py-1.5 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-ivory">Coming soon</span>}

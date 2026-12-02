@@ -3,17 +3,17 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { programs } from "@/lib/site";
-import ArtFrame, { type ArtTone, type ArtVariant } from "@components/art";
+import { Photo, type PhotoName } from "@components/photo";
 import { Btn, Label } from "@components/ui";
 import { HeartMark } from "@components/logo";
 
-const art: Record<string, { variant: ArtVariant; tone: ArtTone }> = {
-  backpack: { variant: "ripple", tone: "blush" },
-  support: { variant: "community", tone: "night" },
-  events: { variant: "petal", tone: "rose" },
-  selfcare: { variant: "bloom", tone: "cream" },
-  advocacy: { variant: "weave", tone: "blush" },
-  partners: { variant: "nest", tone: "rose" },
+const art: Record<string, { photo: PhotoName; caption: string }> = {
+  backpack: { photo: "kids-group-blush", caption: "Resource Backpacks for new families" },
+  support: { photo: "community-hug-night", caption: "Support circles" },
+  events: { photo: "kids-park", caption: "Community events" },
+  selfcare: { photo: "family-sky", caption: "Rest and self-care" },
+  advocacy: { photo: "booth-2", caption: "Education and advocacy" },
+  partners: { photo: "community-hug-maroon", caption: "Partners in the village" },
 };
 
 export default function ProgramsTabs() {
@@ -61,7 +61,7 @@ export default function ProgramsTabs() {
           <div className="relative">
             <AnimatePresence mode="wait">
               <motion.div key={p.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}>
-                <ArtFrame variant={a.variant} tone={a.tone} className="aspect-[5/4] w-full" />
+                <Photo name={a.photo} ratio="landscape" shape="soft" sizes="(min-width:1024px) 48vw, 92vw" caption={a.caption} captionOutside />
                 <div className="mt-8">
                   <p className="label text-rose-deep">{p.kicker}</p>
                   <h3 className="mt-3 font-display text-4xl leading-tight text-maroon">{p.title}</h3>
