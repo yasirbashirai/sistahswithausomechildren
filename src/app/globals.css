@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   SWAC design language
+   Ivory canvas · deep maroon · dusty rose · warm brown
+   Contrast first: dark panels for drama, ivory for calm.
+------------------------------------------------------------------- */
+@theme {
+  --color-ivory: #fffbf5;
+  --color-cream: #f6efe4;
+  --color-blush: #f6e2de;
+  --color-blush-2: #eecec9;
+  --color-rose: #c58b8f;
+  --color-rose-deep: #a5696f;
+  --color-maroon: #6b1f2a;
+  --color-maroon-deep: #4c1219;
+  --color-night: #260e12;
+  --color-brown: #6e4a38;
+  --color-brown-soft: #97786a;
+  --color-ink: #241417;
+  --color-line: #e7d6ce;
+
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-jost), -apple-system, Helvetica, sans-serif;
+  --font-script: var(--font-allura), cursive;
+  --font-brand: var(--font-fredoka), var(--font-sans);
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee-slow: marquee 70s linear infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 34s linear infinite;
+  --animate-pulse-ring: pulse-ring 3.4s ease-out infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-1.5deg);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-maroon);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Film grain: soft paper texture over the whole page */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+/* Editorial helpers */
+.arch {
+  border-radius: 999px 999px 2rem 2rem;
+}
+.arch-sm {
+  border-radius: 999px 999px 1.25rem 1.25rem;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1;
+}
+.outline-type {
+  -webkit-text-stroke: 1.2px currentColor;
+  color: transparent;
+}
+.hairline {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.22;
+}
+.paper {
+  background-image: radial-gradient(120% 90% at 12% 0%, #fffdf9 0%, #fffbf5 46%, #f8eee5 100%);
+}
+
+/* Hide native scrollbar on rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Custom cursor hides the native one only on fine pointers */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button,
+  html.has-cursor [role="slider"] {
+    cursor: none;
+  }
+}
+
+/* Hover image reveal for cards */
+.reveal-mask {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.group:hover .reveal-mask,
+.group:focus-visible .reveal-mask {
+  clip-path: inset(0 0 0 0);
+}
+
+.magnet {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
