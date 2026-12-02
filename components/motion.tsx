@@ -8,49 +8,57 @@ import type { ReactNode } from "react";
 /* Preloader: heart draws itself, wordmark rises, curtain lifts         */
 /* ------------------------------------------------------------------ */
 export function Preloader() {
-  const [done, setDone] = useState(false);
+  // Phases are driven by plain timers, never by animation completion, so a
+  // throttled tab (or a reduced-motion user) can't be left stuck on the curtain.
+  const [phase, setPhase] = useState<"in" | "out" | "gone">("in");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDone(true);
+      setPhase("gone");
       return;
     }
     document.documentElement.style.overflow = "hidden";
-    const t = setTimeout(() => setDone(true), 1900);
-    return () => clearTimeout(t);
+    const out = setTimeout(() => setPhase("out"), 1700);
+    const gone = setTimeout(() => {
+      setPhase("gone");
+      document.documentElement.style.overflow = "";
+    }, 2600);
+    return () => {
+      clearTimeout(out);
+      clearTimeout(gone);
+      document.documentElement.style.overflow = "";
+    };
   }, []);
 
-  useEffect(() => {
-    if (done) document.documentElement.style.overflow = "";
-  }, [done]);
+  if (phase === "gone") return null;
 
   return (
-    <AnimatePresence>
-      {!done && (
-        <motion.div
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-maroon-deep text-ivory"
-          exit={{ y: "-100%" }}
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-        >
-          <motion.svg viewBox="0 0 120 108" className="h-20 w-20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
-            <motion.path
-              d="M60 103C27 78 5 57 5 33 5 17 17 6 32 6c11 0 21 6 28 16 7-10 17-16 28-16 15 0 27 11 27 27 0 24-22 45-55 70Z"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.1, ease: "easeInOut" }}
-            />
-          </motion.svg>
-          <div className="mt-6 overflow-hidden">
-            <motion.p initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: 0.5, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }} className="font-brand text-2xl font-semibold tracking-[0.18em] text-blush">
-              SISTAHS
-            </motion.p>
-          </div>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="mt-2 text-[0.55rem] uppercase tracking-[0.4em] text-ivory/50">
-            with Ausome Children
-          </motion.p>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-maroon-deep text-ivory transition-[transform,opacity] duration-[900ms] ease-[cubic-bezier(.76,0,.24,1)] ${
+        phase === "out" ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
+      }`}
+    >
+      <motion.svg
+        viewBox="0 0 120 108"
+        className="h-20 w-20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <path d="M60 103C27 78 5 57 5 33 5 17 17 6 32 6c11 0 21 6 28 16 7-10 17-16 28-16 15 0 27 11 27 27 0 24-22 45-55 70Z" />
+      </motion.svg>
+      <div className="mt-6 overflow-hidden">
+        <motion.p initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: 0.35, duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }} className="font-brand text-2xl font-semibold tracking-[0.18em] text-blush">
+          SISTAHS
+        </motion.p>
+      </div>
+      <p className="mt-2 text-[0.55rem] uppercase tracking-[0.4em] text-ivory/50">with Ausome Children</p>
+    </div>
   );
 }
 
