@@ -95,12 +95,12 @@ export default function Hero() {
         {/* Art stack */}
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <motion.div style={{ y: yArt }} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.95, duration: 1.2, ease: [0.2, 0.8, 0.2, 1] }}>
-            <div className="arch relative h-[30rem] w-full overflow-hidden bg-gradient-to-b from-rose/70 to-maroon-deep shadow-[0_60px_120px_-40px_rgba(0,0,0,0.85)] sm:h-[34rem] lg:h-[38rem]"><Photo name="community-hug-night" ratio="auto" shape="none" priority sizes="(min-width:1024px) 40vw, 90vw" className="absolute inset-0 h-full" /></div>
+            <div className="arch relative h-[30rem] w-full overflow-hidden bg-gradient-to-b from-rose/70 to-maroon-deep shadow-[0_60px_120px_-40px_rgba(0,0,0,0.85)] sm:h-[34rem] lg:h-[38rem]"><Photo name="sistahs-outdoors" ratio="auto" shape="none" priority sizes="(min-width:1024px) 40vw, 90vw" className="absolute inset-0 h-full" /></div>
           </motion.div>
 
           <motion.div style={{ y: yArt2 }} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.3, duration: 1 }} className="absolute -bottom-12 -left-4 w-[38%] sm:-left-10">
             <div className="aspect-square w-full overflow-hidden rounded-full border border-ivory/25 bg-blush shadow-2xl">
-              <Photo name="family-blush" ratio="auto" shape="none" sizes="20vw" className="h-full" />
+              <Photo name="duo-celebrate" ratio="auto" shape="none" sizes="20vw" className="h-full" />
             </div>
           </motion.div>
 

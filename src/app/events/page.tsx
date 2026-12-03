@@ -38,7 +38,7 @@ export default function Events() {
             const p = parts(e.date);
             return (
               <article key={e.id} id={e.id} className="grid scroll-mt-28 gap-8 overflow-hidden rounded-[2.5rem] border border-line bg-cream lg:grid-cols-[20rem_1fr_22rem]">
-                <Photo name={(["community-hug-2-blush", "kids-park", "family-sky"] as PhotoName[])[i % 3]} ratio="landscape" shape="none" className="w-full lg:h-full" sizes="(min-width:1024px) 20rem, 100vw" />
+                <Photo name={(["resource-table-2", "group-tees", "sistahs-outdoors"] as PhotoName[])[i % 3]} ratio="landscape" shape="none" className="w-full lg:h-full" sizes="(min-width:1024px) 20rem, 100vw" />
                 <div className="px-6 pb-2 pt-2 lg:py-9 lg:pl-2">
                   <div className="flex items-center gap-4">
                     <span className="flex flex-col items-center rounded-xl bg-maroon px-3.5 py-2 text-ivory">

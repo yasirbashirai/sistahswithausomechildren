@@ -27,7 +27,7 @@ export default function SocialClub() {
 
       <Section className="py-16 sm:py-24">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <Photo name="members-duo-blush" ratio="portrait" shape="arch" sizes="(min-width:1024px) 40vw, 92vw" caption="Members-only events & activities" />
+          <Photo name="swac-member" ratio="portrait" shape="arch" sizes="(min-width:1024px) 40vw, 92vw" caption="Members-only events & activities" align="top" />
           <div>
             <Label className="text-rose-deep">Membership benefits</Label>
             <h2 className="mt-5 font-display text-[clamp(2.4rem,4.6vw,4.2rem)] leading-[0.96] text-maroon">

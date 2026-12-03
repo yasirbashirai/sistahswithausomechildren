@@ -1,4 +1,5 @@
 import { Photo, type PhotoName } from "@components/photo";
+import { PartnerStrip } from "@components/partners";
 import { Btn, CtaBand, Label, PageHero, Section } from "@components/ui";
 import { programs } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -10,12 +11,12 @@ export const metadata = pageMetadata({
 });
 
 const art: Record<string, { photo: PhotoName; caption: string }> = {
-  backpack: { photo: "kids-group-blush", caption: "Resource Backpacks for new families" },
-  support: { photo: "community-hug-night", caption: "Support circles" },
-  events: { photo: "kids-park", caption: "Community events" },
-  selfcare: { photo: "family-sky", caption: "Rest and self-care" },
-  advocacy: { photo: "booth-2", caption: "Education and advocacy" },
-  partners: { photo: "community-hug-maroon", caption: "Partners in the village" },
+  backpack: { photo: "resource-table", caption: "Resource Backpacks for new families" },
+  support: { photo: "selfie-duo", caption: "Support circles" },
+  events: { photo: "community-gowns", caption: "Community events" },
+  selfcare: { photo: "group-celebration", caption: "Rest and self-care" },
+  advocacy: { photo: "event-trio", caption: "Education and advocacy" },
+  partners: { photo: "group-steps", caption: "Partners in the village" },
 };
 
 export default function Programs() {
@@ -60,6 +61,8 @@ export default function Programs() {
           })}
         </div>
       </Section>
+
+      <PartnerStrip tone="cream" title="Partners in the village" text="We work alongside organizations, providers and businesses to bring more resources and access to our families." />
 
       <CtaBand title="Know a mother who needs her village?" text="Send her our way. Every conversation starts with, you are not alone." href="/contact" label="Contact us" href2="/resources" label2="Browse resources" />
     </>

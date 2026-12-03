@@ -1,4 +1,6 @@
 import InterestForm from "@components/forms";
+import { Photo } from "@components/photo";
+import { PartnerStrip } from "@components/partners";
 import { Label, PageHero, Section } from "@components/ui";
 import { involve } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -51,6 +53,27 @@ export default function GetInvolved() {
           ))}
         </div>
       </Section>
+
+      <Section tone="blush" className="py-16 sm:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Label className="text-rose-deep">In the community</Label>
+            <h2 className="mt-5 max-w-2xl font-display text-[clamp(2.2rem,4vw,3.6rem)] leading-[0.98] text-maroon">
+              When we show up, <span className="italic text-rose-deep">mothers feel it.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm text-brown">Resource fairs, partner events and moments that remind every mother she belongs.</p>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          <Photo name="banner-table" ratio="portrait" shape="soft" caption="Resource fairs" captionOutside align="top" />
+          <div className="sm:mt-8">
+            <Photo name="backdrop-duo" ratio="portrait" shape="arch" caption="Partner celebrations" captionOutside align="top" />
+          </div>
+          <Photo name="speaker" ratio="portrait" shape="petal" caption="Sharing our story" captionOutside align="top" />
+        </div>
+      </Section>
+
+      <PartnerStrip tone="ivory" title="Our partners & sponsors" text="Thank you to the organizations standing with SWAC mothers and families." />
     </>
   );
 }

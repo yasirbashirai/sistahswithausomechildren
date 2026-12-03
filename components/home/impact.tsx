@@ -144,7 +144,7 @@ export function Journal() {
           {posts.map((p, i) => (
             <a key={p.slug} href={`/blog/${p.slug}`} className="group block">
               <div className="overflow-hidden rounded-[1.5rem]">
-                <Photo name={(["community-hug-night", "kids-park", "booth-2"] as PhotoName[])[i % 3]} ratio="landscape" shape="none" className="w-full" sizes="(min-width:1024px) 30vw, 92vw" />
+                <Photo name={(["community-gowns", "group-tees", "event-trio"] as PhotoName[])[i % 3]} ratio="landscape" shape="none" className="w-full" sizes="(min-width:1024px) 30vw, 92vw" />
               </div>
               <p className="label mt-5 text-rose-deep">{p.category}</p>
               <h3 className="mt-2 font-display text-2xl leading-tight text-maroon group-hover:underline">{p.title}</h3>
@@ -179,7 +179,7 @@ export function DonateStrip() {
           </div>
         </div>
         <div className="relative">
-          <Photo name="award-nominee-blush" ratio="landscape" shape="soft" sizes="(min-width:1024px) 40vw, 92vw" caption="Being the Change Awards nominee" />
+          <Photo name="resource-table" ratio="landscape" shape="soft" sizes="(min-width:1024px) 40vw, 92vw" caption="Resources in the community" />
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { Photo } from "@components/photo";
-import { Btn, Label, Section, TextLink } from "@components/ui";
+import { PartnerStrip } from "@components/partners";
+import { Btn, Label, Section } from "@components/ui";
 import { PageHero, CtaBand } from "@components/ui";
 import { Marquee, Parallax, SplitReveal } from "@components/motion";
 import { facts, founderStory, site, values } from "@/lib/site";
@@ -84,6 +85,30 @@ export default function About() {
           ))}
         </div>
       </Section>
+
+      <Section tone="blush" className="py-20 sm:py-28">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Label className="text-rose-deep">Our community</Label>
+            <h2 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,4.6vw,4.2rem)] leading-[0.96] text-maroon">
+              Real mothers. <span className="italic text-rose-deep">Real moments.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm text-brown">Celebrations, support circles and everyday joy, captured with the families who make the village.</p>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Photo name="gift-gown" ratio="portrait" shape="arch" caption="Celebrating together" captionOutside align="top" />
+          <div className="sm:mt-10">
+            <Photo name="luncheon-duo" ratio="portrait" shape="petal" caption="Mother-daughter moments" captionOutside align="top" />
+          </div>
+          <Photo name="kids-trio" ratio="portrait" shape="soft" caption="Our children" captionOutside align="top" />
+          <div className="sm:mt-10">
+            <Photo name="seven-women-portrait" ratio="portrait" shape="arch" caption="The women of SWAC" captionOutside align="top" />
+          </div>
+        </div>
+      </Section>
+
+      <PartnerStrip tone="ivory" />
 
       <div className="border-y border-line py-6 text-maroon/60">
         <Marquee items={["Seen", "Heard", "Supported", "Empowered", "Advocacy", "Sistahood"]} className="font-display text-3xl italic sm:text-4xl" slow />

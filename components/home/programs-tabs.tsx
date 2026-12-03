@@ -8,12 +8,12 @@ import { Btn, Label } from "@components/ui";
 import { HeartMark } from "@components/logo";
 
 const art: Record<string, { photo: PhotoName; caption: string }> = {
-  backpack: { photo: "kids-group-blush", caption: "Resource Backpacks for new families" },
-  support: { photo: "community-hug-night", caption: "Support circles" },
-  events: { photo: "kids-park", caption: "Community events" },
-  selfcare: { photo: "family-sky", caption: "Rest and self-care" },
-  advocacy: { photo: "booth-2", caption: "Education and advocacy" },
-  partners: { photo: "community-hug-maroon", caption: "Partners in the village" },
+  backpack: { photo: "resource-table", caption: "Resource Backpacks for new families" },
+  support: { photo: "selfie-duo", caption: "Support circles" },
+  events: { photo: "group-steps", caption: "Community events" },
+  selfcare: { photo: "group-celebration", caption: "Rest and self-care" },
+  advocacy: { photo: "event-trio", caption: "Education and advocacy" },
+  partners: { photo: "group-tees", caption: "Partners in the village" },
 };
 
 export default function ProgramsTabs() {

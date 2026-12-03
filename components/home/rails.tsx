@@ -149,7 +149,7 @@ export function EventsRail() {
           const d = fmt(e.date);
           return (
             <Link key={e.id} href={`/events#${e.id}`} className="group relative w-[19rem] shrink-0 snap-start overflow-hidden rounded-[2rem] border border-line bg-cream sm:w-[23rem]">
-              <Photo name={(["community-hug-2-blush", "kids-park", "family-sky"] as PhotoName[])[i % 3]} ratio="landscape" shape="none" className="w-full" sizes="(min-width:640px) 23rem, 19rem" />
+              <Photo name={(["community-gowns", "event-trio", "group-celebration"] as PhotoName[])[i % 3]} ratio="landscape" shape="none" className="w-full" sizes="(min-width:640px) 23rem, 19rem" />
               <div className="p-6">
                 <div className="flex items-center gap-3">
                   <span className="flex flex-col items-center rounded-xl bg-maroon px-3 py-1.5 text-ivory">
